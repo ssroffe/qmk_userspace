@@ -84,9 +84,20 @@ enum {
     TD_BACK_FWD,
     TD_TAB_CLOSE,
 };
+void dance_tab_close_finished(tap_dance_state_t *state, void *user_data) {
+    bool is_mac = (detected_host_os() == OS_MACOS || detected_host_os() == OS_IOS);
+
+    if (state->count == 1) {
+        // Single tap: Close tab (Cmd+W on Mac, Ctrl+W on Windows/Linux)
+        tap_code16(is_mac ? G(KC_W) : C(KC_W));
+    } else if (state->count >= 2) {
+        // Double tap: Reopen closed tab (Cmd+Shift+T on Mac, Ctrl+Shift+T on Windows/Linux)
+        tap_code16(is_mac ? G(S(KC_T)) : C(S(KC_T)));
+    }
+}
 tap_dance_action_t tap_dance_actions[] = {
     [TD_BACK_FWD]  = ACTION_TAP_DANCE_DOUBLE(MS_BTN4, MS_BTN5),
-    [TD_TAB_CLOSE] = ACTION_TAP_DANCE_DOUBLE(LCTL(KC_W), LSFT(LCTL(KC_T))),
+    [TD_TAB_CLOSE] = ACTION_TAP_DANCE_FN(dance_tab_close_finished),
 };
 
 /* Layer names. */
@@ -177,7 +188,7 @@ const uint16_t PROGMEM pointing_device_gestures[NUM_GESTURE_DIRECTIONS] = GESTUR
 /* Keymap. */
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {// Base layer with all of the mouse-related stuff for everyday use.
                                                               //   [LAYER_NAV_RIGHT_HANDED] = LAYOUT(MS_BTN4, MS_BTN5, PKC_DRAG_SCROLL, MS_BTN2, MS_BTN1, MS_BTN3, PKC_GESTURE, TG(LAYER_CONTROL)),
-                                                              [LAYER_NAV_RIGHT_HANDED] = LAYOUT(TD_BACK_FWD, TD_TAB_CLOSE, PKC_TD_DRAG_SCRL, MS_BTN2, MS_BTN1, MS_BTN3, PKC_GESTURE, TG(LAYER_CONTROL)),
+                                                              [LAYER_NAV_RIGHT_HANDED] = LAYOUT(TD(TD_BACK_FWD), TD(TD_TAB_CLOSE), PKC_TD_DRAG_SCRL, MS_BTN2, MS_BTN1, MS_BTN3, PKC_GESTURE, TG(LAYER_CONTROL)),
                                                               // Mirror-image of right-handed layout for lefties.
                                                               [LAYER_NAV_LEFT_HANDED] = LAYOUT(MS_BTN2, PKC_DRAG_SCROLL, MS_BTN4, MS_BTN5, MS_BTN3, MS_BTN1, TG(LAYER_CONTROL), PKC_GESTURE),
                                                               // Layer for all of the customization options.
