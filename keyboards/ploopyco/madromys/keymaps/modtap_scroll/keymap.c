@@ -40,6 +40,9 @@ combo_t key_combos[] = {
     COMBO(gestures, PKC_GESTURE),
 };
 
+const uint16_t PROGMEM pointing_device_gestures[NUM_GESTURE_DIRECTIONS] =
+    GESTURES_CARDINAL_AND_ORDINAL_DIRECTIONS(KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO);
+
 tap_dance_action_t tap_dance_actions[] = {
     [TD_TAB_CLOSE] = ACTION_TAP_DANCE_DOUBLE(LCTL(KC_W), LSFT(LCTL(KC_T))),
     [WIN_TAB]      = ACTION_TAP_DANCE_DOUBLE(MS_BTN5, LGUI(KC_TAB)),
