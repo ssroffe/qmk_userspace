@@ -123,13 +123,25 @@ void pointing_device_gestures_trigger(uint8_t direction) {
             }
             break;
         case 1: /* South-East, Paste. */
-            tap_code16(C(KC_V));
+            if (detected_host_os() == OS_WINDOWS || detected_host_os() == OS_LINUX) {
+                tap_code16(C(KC_V));
+            } else {
+                tap_code16(G(KC_V));
+            }
             break;
         case 2: /* South, Copy. */
-            tap_code16(C(KC_C));
+            if (detected_host_os() == OS_WINDOWS || detected_host_os() == OS_LINUX) {
+                tap_code16(C(KC_C));
+            } else {
+                tap_code16(G(KC_C));
+            }
             break;
         case 3: /* South-West, Cut. */
-            tap_code16(C(KC_X));
+            if (detected_host_os() == OS_WINDOWS || detected_host_os() == OS_LINUX) {
+                tap_code16(C(KC_X));
+            } else {
+                tap_code16(G(KC_X));
+            }
             break;
         case 4: /* West, Previous Virtual Desktop. */
             /* On Windows, send CTRL + LGUI + LEFT. */
