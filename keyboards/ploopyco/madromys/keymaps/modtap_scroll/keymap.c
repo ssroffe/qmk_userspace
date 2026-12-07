@@ -40,8 +40,7 @@ combo_t key_combos[] = {
     COMBO(gestures, PKC_GESTURE),
 };
 
-const uint16_t PROGMEM pointing_device_gestures[NUM_GESTURE_DIRECTIONS] =
-    GESTURES_CARDINAL_AND_ORDINAL_DIRECTIONS(KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO);
+const uint16_t PROGMEM pointing_device_gestures[NUM_GESTURE_DIRECTIONS] = GESTURES_CARDINAL_AND_ORDINAL_DIRECTIONS(KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO, KC_NO);
 
 tap_dance_action_t tap_dance_actions[] = {
     [TD_TAB_CLOSE] = ACTION_TAP_DANCE_DOUBLE(LCTL(KC_W), LSFT(LCTL(KC_T))),
@@ -74,13 +73,25 @@ void pointing_device_gestures_trigger(uint8_t direction) {
             }
             break;
         case 1: /* South-East, Paste. */
-            tap_code16(C(KC_V));
+            if (detected_host_os() == OS_WINDOWS || detected_host_os() == OS_LINUX) {
+                tap_code16(C(KC_V));
+            } else {
+                tap_code16(G(KC_V));
+            }
             break;
         case 2: /* South, Copy. */
-            tap_code16(C(KC_C));
+            if (detected_host_os() == OS_WINDOWS || detected_host_os() == OS_LINUX) {
+                tap_code16(C(KC_C));
+            } else {
+                tap_code16(G(KC_C));
+            }
             break;
         case 3: /* South-West, Cut. */
-            tap_code16(C(KC_X));
+            if (detected_host_os() == OS_WINDOWS || detected_host_os() == OS_LINUX) {
+                tap_code16(C(KC_X));
+            } else {
+                tap_code16(G(KC_X));
+            }
             break;
         case 4: /* West, Previous Virtual Desktop. */
             /* On Windows, send CTRL + LGUI + LEFT. */
